@@ -1,0 +1,1099 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: Custom
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: wifi_rx
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: ''
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 16.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: chan_est
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    label0: ''
+    label1: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    labels: '["LS", "LMS", "Linear Comb", "STA"]'
+    num_opts: '0'
+    option0: '0'
+    option1: '1'
+    option2: '2'
+    option3: '3'
+    option4: '4'
+    options: '[0, 1, 2, 3]'
+    orient: Qt.QHBoxLayout
+    type: int
+    value: '0'
+    widget: radio_buttons
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 8.0]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    label0: ''
+    label1: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    labels: '[''  1 | 2412.0 | 11g'', ''  2 | 2417.0 | 11g'', ''  3 | 2422.0 | 11g'',
+      ''  4 | 2427.0 | 11g'', ''  5 | 2432.0 | 11g'', ''  6 | 2437.0 | 11g'', ''  7
+      | 2442.0 | 11g'', ''  8 | 2447.0 | 11g'', ''  9 | 2452.0 | 11g'', '' 10 | 2457.0
+      | 11g'', '' 11 | 2462.0 | 11g'', '' 12 | 2467.0 | 11g'', '' 13 | 2472.0 | 11g'',
+      '' 14 | 2484.0 | 11g'', '' 34 | 5170.0 | 11a'', '' 36 | 5180.0 | 11a'', '' 38
+      | 5190.0 | 11a'', '' 40 | 5200.0 | 11a'', '' 42 | 5210.0 | 11a'', '' 44 | 5220.0
+      | 11a'', '' 46 | 5230.0 | 11a'', '' 48 | 5240.0 | 11a'', '' 50 | 5250.0 | 11a'',
+      '' 52 | 5260.0 | 11a'', '' 54 | 5270.0 | 11a'', '' 56 | 5280.0 | 11a'', '' 58
+      | 5290.0 | 11a'', '' 60 | 5300.0 | 11a'', '' 62 | 5310.0 | 11a'', '' 64 | 5320.0
+      | 11a'', ''100 | 5500.0 | 11a'', ''102 | 5510.0 | 11a'', ''104 | 5520.0 | 11a'',
+      ''106 | 5530.0 | 11a'', ''108 | 5540.0 | 11a'', ''110 | 5550.0 | 11a'', ''112
+      | 5560.0 | 11a'', ''114 | 5570.0 | 11a'', ''116 | 5580.0 | 11a'', ''118 | 5590.0
+      | 11a'', ''120 | 5600.0 | 11a'', ''122 | 5610.0 | 11a'', ''124 | 5620.0 | 11a'',
+      ''126 | 5630.0 | 11a'', ''128 | 5640.0 | 11a'', ''132 | 5660.0 | 11a'', ''134
+      | 5670.0 | 11a'', ''136 | 5680.0 | 11a'', ''138 | 5690.0 | 11a'', ''140 | 5700.0
+      | 11a'', ''142 | 5710.0 | 11a'', ''144 | 5720.0 | 11a'', ''149 | 5745.0 | 11a
+      (SRD)'', ''151 | 5755.0 | 11a (SRD)'', ''153 | 5765.0 | 11a (SRD)'', ''155 |
+      5775.0 | 11a (SRD)'', ''157 | 5785.0 | 11a (SRD)'', ''159 | 5795.0 | 11a (SRD)'',
+      ''161 | 5805.0 | 11a (SRD)'', ''165 | 5825.0 | 11a (SRD)'', ''172 | 5860.0 |
+      11p'', ''174 | 5870.0 | 11p'', ''176 | 5880.0 | 11p'', ''178 | 5890.0 | 11p'',
+      ''180 | 5900.0 | 11p'', ''182 | 5910.0 | 11p'', ''184 | 5920.0 | 11p'']'
+    num_opts: '0'
+    option0: '0'
+    option1: '1'
+    option2: '2'
+    option3: '3'
+    option4: '4'
+    options: '[2412000000.0, 2417000000.0, 2422000000.0, 2427000000.0, 2432000000.0,
+      2437000000.0, 2442000000.0, 2447000000.0, 2452000000.0, 2457000000.0, 2462000000.0,
+      2467000000.0, 2472000000.0, 2484000000.0, 5170000000.0, 5180000000.0, 5190000000.0,
+      5200000000.0, 5210000000.0, 5220000000.0, 5230000000.0, 5240000000.0, 5250000000.0,
+      5260000000.0, 5270000000.0, 5280000000.0, 5290000000.0, 5300000000.0, 5310000000.0,
+      5320000000.0, 5500000000.0, 5510000000.0, 5520000000.0, 5530000000.0, 5540000000.0,
+      5550000000.0, 5560000000.0, 5570000000.0, 5580000000.0, 5590000000.0, 5600000000.0,
+      5610000000.0, 5620000000.0, 5630000000.0, 5640000000.0, 5660000000.0, 5670000000.0,
+      5680000000.0, 5690000000.0, 5700000000.0, 5710000000.0, 5720000000.0, 5745000000.0,
+      5755000000.0, 5765000000.0, 5775000000.0, 5785000000.0, 5795000000.0, 5805000000.0,
+      5825000000.0, 5860000000.0, 5870000000.0, 5880000000.0, 5890000000.0, 5900000000.0,
+      5910000000.0, 5920000000.0]'
+    orient: Qt.QVBoxLayout
+    type: real
+    value: '2462000000'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [608, 12.0]
+    rotation: 0
+    state: enabled
+- name: gain
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '1'
+    stop: '70'
+    value: '30'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [472, 12.0]
+    rotation: 0
+    state: enabled
+- name: lo_offset
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    label0: ''
+    label1: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    labels: '[]'
+    num_opts: '3'
+    option0: '0'
+    option1: 6e6
+    option2: 11e6
+    option3: '3'
+    option4: '4'
+    options: '[0, 1, 2]'
+    orient: Qt.QVBoxLayout
+    type: real
+    value: '0'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [176, 12.0]
+    rotation: 0
+    state: enabled
+- name: reset
+  id: variable_qtgui_push_button
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Reset counter
+    pressed: '1'
+    released: '0'
+    type: int
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1232, 8.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    label0: ''
+    label1: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    labels: '["5 MHz", "10 MHz", "20 MHz"]'
+    num_opts: '0'
+    option0: '0'
+    option1: '1'
+    option2: '2'
+    option3: '3'
+    option4: '4'
+    options: '[5000000, 10000000, 20000000]'
+    orient: Qt.QVBoxLayout
+    type: real
+    value: '20000000'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [784, 12.0]
+    rotation: 0
+    state: enabled
+- name: sync_length
+  id: variable
+  parameters:
+    comment: ''
+    value: '320'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [32, 96.0]
+    rotation: 0
+    state: enabled
+- name: threshold
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.1'
+    step: '0.01'
+    stop: '0.9'
+    value: '0.56'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1088, 8.0]
+    rotation: 0
+    state: enabled
+- name: window_size
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: int
+    start: '8'
+    step: '8'
+    stop: '160'
+    value: '48'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [968, 8.0]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_mag_0
+  id: blocks_complex_to_mag
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 312.0]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_mag_squared_0
+  id: blocks_complex_to_mag_squared
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [496, 216.0]
+    rotation: 0
+    state: enabled
+- name: blocks_conjugate_cc_0
+  id: blocks_conjugate_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [488, 328.0]
+    rotation: 0
+    state: enabled
+- name: blocks_delay_0
+  id: blocks_delay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    delay: sync_length
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    showports: 'False'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1032, 600.0]
+    rotation: 0
+    state: enabled
+- name: blocks_delay_0_0
+  id: blocks_delay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    delay: '16'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    showports: 'False'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [336, 376.0]
+    rotation: 0
+    state: enabled
+- name: blocks_divide_xx_0
+  id: blocks_divide_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1336.0, 328]
+    rotation: 270
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'True'
+    comment: ''
+    file: /tmp/wifi.pcap
+    type: byte
+    unbuffered: 'True'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [936, 944.0]
+    rotation: 180
+    state: disabled
+- name: blocks_moving_average_xx_0
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: window_size  + 16
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [944, 184.0]
+    rotation: 0
+    state: enabled
+- name: blocks_moving_average_xx_1
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: window_size
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [808, 280.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_xx_0
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [688, 296.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_0
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: '64'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1216, 648.0]
+    rotation: 180
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nSync Short RT - detecao de tramas 802.11 com threshold\
+      \ ajustavel em tempo real.\n\nReimplementacao em Python (NumPy) do bloco \"\
+      WiFi Sync Short\" do gr-ieee802-11\n(lib/sync_short.cc). Faz o mesmo que o original,\
+      \ mas o threshold, o\nmin_plateau e o min_gap podem ser mudados com o flowgraph\
+      \ a correr\n(por exemplo com um QT GUI Range).\n\nEntradas (iguais ao original):\n\
+      \  in0 (complex): amostras atrasadas de 16 (saida do Delay 16)\n  in1 (complex):\
+      \ autocorrelacao a[n] (saida do Moving Average de window_size)\n  in2 (float)\
+      \  : autocorrelacao normalizada c[n] (saida do Divide)\nParametro extra:\n \
+      \ report (s)   : se > 0, escreve a cada `report` segundos quantas dete\xE7\xF5\
+      es fez.\n                 Dete\xE7\xF5es - tramas descodificadas (Frame Counter)\
+      \ = falsos alarmes.\nSaida:\n  out (complex): amostras da trama, com o CFO grosseiro\
+      \ corrigido, e uma tag\n                 \"wifi_start\" (valor = CFO grosseiro\
+      \ em rad/amostra) no inicio\n                 de cada trama, tal como o original.\
+      \ Liga-se ao WiFi Sync Long.\n\"\"\"\n\nimport time\n\nimport numpy as np\n\
+      import pmt\nfrom gnuradio import gr\n\nSEARCH = 0\nCOPY = 1\n\n\nclass blk(gr.basic_block):\n\
+      \    def __init__(self, threshold=0.56, min_plateau=2, min_gap=480,\n      \
+      \           max_samples=540 * 80, samp_rate=20e6, verbose=False,\n         \
+      \        report=0.0):\n        gr.basic_block.__init__(\n            self,\n\
+      \            name=\"Sync Short RT\",\n            in_sig=[np.complex64, np.complex64,\
+      \ np.float32],\n            out_sig=[np.complex64],\n        )\n        # Atributos\
+      \ com o mesmo nome dos parametros: o GRC cria callbacks,\n        # por isso\
+      \ mudam em tempo real quando a variavel muda.\n        self.threshold = threshold\n\
+      \        self.min_plateau = min_plateau\n        self.min_gap = min_gap\n  \
+      \      self.max_samples = max_samples\n        self.samp_rate = samp_rate\n\
+      \        self.verbose = verbose\n        self.report = report    # >0: escreve\
+      \ as dete\xE7\xF5es por segundo a cada `report` segundos\n\n        self.set_tag_propagation_policy(gr.TPP_DONT)\n\
+      \n        self._state = SEARCH\n        self._plateau = 0          # amostras\
+      \ seguidas acima do limiar (transporte entre chamadas)\n        self._copied\
+      \ = 0           # amostras copiadas da trama atual\n        self._fo = 0.0 \
+      \            # CFO grosseiro (rad/amostra)\n        self.detections = 0    \
+      \    # numero de tramas detetadas\n        self._t_print = time.time()\n   \
+      \     self._det_last = 0\n\n    # ------------------------------------------------------------------\
+      \ util\n    def forecast(self, noutput_items, ninputs):\n        return [noutput_items]\
+      \ * ninputs\n\n    def _runs(self, cor):\n        \"\"\"Para cada amostra, quantas\
+      \ amostras seguidas (incluindo ela) estao\n        acima do limiar, somando\
+      \ as que vinham da chamada anterior.\"\"\"\n        above = cor > self.threshold\n\
+      \        n = len(above)\n        idx = np.arange(n)\n        last_false = np.where(~above,\
+      \ idx, -1)\n        last_false = np.maximum.accumulate(last_false)\n       \
+      \ run = idx - last_false\n        run = np.where(last_false < 0, run + self._plateau,\
+      \ run)\n        run[~above] = 0\n        return run\n\n    def _new_frame(self,\
+      \ abs_val, out_offset, in_offset):\n        self._fo = float(np.angle(abs_val))\
+      \ / 16.0\n        self.add_item_tag(0, out_offset,\n                       \
+      \   pmt.string_to_symbol(\"wifi_start\"),\n                          pmt.from_double(self._fo),\n\
+      \                          pmt.string_to_symbol(self.name()))\n        self.detections\
+      \ += 1\n        if self.verbose:\n            cfo_khz = self._fo * self.samp_rate\
+      \ / (2 * np.pi) / 1e3\n            print(f\"[Sync Short RT] trama {self.detections}\
+      \ na amostra {in_offset}, \"\n                  f\"CFO grosseiro = {cfo_khz:.1f}\
+      \ kHz, threshold = {self.threshold:.2f}\")\n\n    def _maybe_report(self):\n\
+      \        if self.report and self.report > 0:\n            now = time.time()\n\
+      \            dt = now - self._t_print\n            if dt >= self.report:\n \
+      \               rate = (self.detections - self._det_last) / dt\n           \
+      \     print(f\"[Sync Short RT] dete\xE7\xF5es: {self.detections} ({rate:.1f}/s),\
+      \ threshold = {self.threshold:.2f}\")\n                self._t_print = now\n\
+      \                self._det_last = self.detections\n\n    # ------------------------------------------------------------------\
+      \ work\n    def general_work(self, input_items, output_items):\n        self._maybe_report()\n\
+      \        in0, in_abs, in_cor = input_items\n        out = output_items[0]\n\
+      \        n = min(len(in0), len(in_abs), len(in_cor))\n        if n == 0:\n \
+      \           return 0\n        k = int(self.min_plateau) + 1\n\n        if self._state\
+      \ == SEARCH:\n            run = self._runs(in_cor[:n])\n            hits = np.flatnonzero(run\
+      \ >= k)\n            if hits.size:\n                i = int(hits[0])\n     \
+      \           self._state = COPY\n                self._copied = 0\n         \
+      \       self._plateau = 0\n                self._new_frame(in_abs[i], self.nitems_written(0),\
+      \ self.nitems_read(0) + i)\n                self.consume_each(i)\n         \
+      \   else:\n                self._plateau = int(min(run[-1], k))\n          \
+      \      self.consume_each(n)\n            return 0\n\n        # COPY\n      \
+      \  m = min(n, len(out), int(self.max_samples) - self._copied)\n        if m\
+      \ <= 0:\n            self._state = SEARCH\n            return 0\n        run\
+      \ = self._runs(in_cor[:m])\n        copied_idx = self._copied + np.arange(m)\n\
+      \        hits = np.flatnonzero((run >= k) & (copied_idx > self.min_gap))\n\n\
+      \        if hits.size:\n            j = int(hits[0])               # nova trama\
+      \ na amostra j\n        else:\n            j = m\n\n        if j > 0:\n    \
+      \        ph = -self._fo * (self._copied + np.arange(j))\n            out[:j]\
+      \ = in0[:j] * np.exp(1j * ph).astype(np.complex64)\n\n        if hits.size:\n\
+      \            self._copied = 0\n            self._plateau = 0\n            self._new_frame(in_abs[j],\
+      \ self.nitems_written(0) + j, self.nitems_read(0) + j)\n        else:\n    \
+      \        self._copied += j\n            self._plateau = int(min(run[-1], k))\n\
+      \            if self._copied >= self.max_samples:\n                self._state\
+      \ = SEARCH\n\n        self.consume_each(j)\n        return j"
+    affinity: ''
+    alias: ''
+    comment: ''
+    max_samples: '43200'
+    maxoutbuf: '0'
+    min_gap: '480'
+    min_plateau: '2'
+    minoutbuf: '0'
+    report: '1.0'
+    samp_rate: samp_rate
+    threshold: threshold
+    verbose: 'False'
+  states:
+    _io_cache: ('Sync Short RT', 'blk', [('threshold', '0.56'), ('min_plateau', '2'),
+      ('min_gap', '480'), ('max_samples', '43200'), ('samp_rate', '20000000.0'), ('verbose',
+      'False'), ('report', '0.0')], [('0', 'complex', 1), ('1', 'complex', 1), ('2',
+      'float', 1)], [('0', 'complex', 1)], '', ['max_samples', 'min_gap', 'min_plateau',
+      'report', 'samp_rate', 'threshold', 'verbose'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780.0, 456]
+    rotation: 270
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nFrame Counter - conta as tramas 802.11 descodificadas e\
+      \ estima o PDR.\n\nLiga-se a saida de mensagens \"out\" do WiFi Decode MAC (as\
+      \ mesmas tramas que\nvao para o Wireshark). A cada `interval` segundos escreve\
+      \ na consola:\n  - quantas tramas chegaram e quantas por segundo;\n  - para\
+      \ cada rede que envia beacons: beacons recebidos / esperados (PDR),\n    calculado\
+      \ a partir do Beacon Interval (BI) que vem no proprio beacon;\n  - PDR pelos\
+      \ numeros de sequencia das tramas de gestao de cada emissor.\n\nParametros:\n\
+      \  interval  : periodo das estatisticas, em segundos\n  ssid      : se nao estiver\
+      \ vazio, so mostra o PDR dos beacons desta rede\n  label     : texto livre gravado\
+      \ no CSV em cada linha. Ponham uma expressao\n              com os parametros\
+      \ em teste, p.ex.\n              \"thr=%.2f win=%d gain=%d\" % (threshold, window_size,\
+      \ gain)\n              e cada linha fica com os valores em uso nesse momento.\n\
+      \  csv_file  : se nao estiver vazio, acrescenta uma linha por intervalo\n  reset\
+      \     : mudar este valor (p.ex. com um QT GUI Push Button) poe tudo a zero\n\
+      \"\"\"\n\nimport os\nimport time\n\nimport numpy as np\nimport pmt\nfrom gnuradio\
+      \ import gr\n\nTU = 1.024e-3  # 1 Time Unit do 802.11 = 1024 us\n\n\ndef _pdu_bytes(msg):\n\
+      \    \"\"\"Bytes do PSDU numa PDU (cons(metadados, u8vector/blob)).\"\"\"\n\
+      \    v = pmt.cdr(msg) if pmt.is_pair(msg) else msg\n    return bytes(pmt.u8vector_elements(v))\n\
+      \n\ndef _parse(data):\n    \"\"\"Devolve (tipo, subtipo, retry, ta, seq, ssid,\
+      \ bi) ou None.\"\"\"\n    if len(data) < 10:\n        return None\n    fc0,\
+      \ fc1 = data[0], data[1]\n    ftype = (fc0 >> 2) & 0x3\n    subtype = fc0 >>\
+      \ 4\n    retry = bool(fc1 & 0x08)\n    ta = data[10:16].hex(\":\") if len(data)\
+      \ >= 16 else None\n    seq = int.from_bytes(data[22:24], \"little\") >> 4 if\
+      \ len(data) >= 24 else None\n    ssid, bi = None, None\n    if ftype == 0 and\
+      \ subtype in (8, 5) and len(data) >= 36:   # beacon / probe response\n     \
+      \   bi = int.from_bytes(data[32:34], \"little\")\n        pos = 36\n       \
+      \ while pos + 2 <= len(data):\n            eid, elen = data[pos], data[pos +\
+      \ 1]\n            if eid == 0:\n                ssid = data[pos + 2:pos + 2\
+      \ + elen].decode(\"utf-8\", \"replace\")\n                break\n          \
+      \  pos += 2 + elen\n    return ftype, subtype, retry, ta, seq, ssid, bi\n\n\n\
+      class blk(gr.basic_block):\n    def __init__(self, interval=1.0, ssid=\"\",\
+      \ label=\"\", csv_file=\"\", reset=0):\n        gr.basic_block.__init__(self,\
+      \ name=\"Frame Counter\", in_sig=None, out_sig=None)\n        self.message_port_register_in(pmt.intern(\"\
+      in\"))\n        self.set_msg_handler(pmt.intern(\"in\"), self._handle)\n   \
+      \     self.message_port_register_out(pmt.intern(\"stats\"))\n\n        self.interval\
+      \ = interval\n        self.ssid = ssid\n        self.label = label\n       \
+      \ self.csv_file = csv_file\n        self._reset = reset\n        self._clear()\n\
+      \n    # reset como propriedade: o GRC chama o setter quando a variavel muda\n\
+      \    @property\n    def reset(self):\n        return self._reset\n\n    @reset.setter\n\
+      \    def reset(self, value):\n        if value != self._reset:\n           \
+      \ self._clear()\n            print(\"[Frame Counter] contadores a zero\")\n\
+      \        self._reset = value\n\n    def _clear(self):\n        self.t0 = time.time()\n\
+      \        self._t_last = self.t0\n        self.frames = 0\n        self._frames_last\
+      \ = 0\n        self.beacons = {}   # ssid -> dict(rx, bi, t_first, t_last)\n\
+      \        self.mgmt = {}      # ta -> dict(rx, lost, last_seq)\n\n    # ------------------------------------------------------------------\n\
+      \    def _handle(self, msg):\n        try:\n            data = _pdu_bytes(msg)\n\
+      \        except Exception as e:  # tipo de mensagem inesperado\n           \
+      \ print(f\"[Frame Counter] mensagem nao reconhecida: {e}\")\n            return\n\
+      \        now = time.time()\n        self.frames += 1\n        info = _parse(data)\n\
+      \        if info:\n            ftype, subtype, retry, ta, seq, ssid, bi = info\n\
+      \            if ftype == 0 and ta and seq is not None and not retry:\n     \
+      \           st = self.mgmt.setdefault(ta, {\"rx\": 0, \"lost\": 0, \"last\"\
+      : None})\n                st[\"rx\"] += 1\n                if st[\"last\"] is\
+      \ not None:\n                    gap = (seq - st[\"last\"]) % 4096\n       \
+      \             if 1 < gap < 200:          # saltos grandes = reinicio, ignorar\n\
+      \                        st[\"lost\"] += gap - 1\n                st[\"last\"\
+      ] = seq\n            if ftype == 0 and subtype == 8 and ssid is not None and\
+      \ bi:\n                b = self.beacons.setdefault(ssid, {\"rx\": 0, \"bi\"\
+      : bi, \"t_first\": now})\n                b[\"rx\"] += 1\n                b[\"\
+      bi\"] = bi\n                b[\"t_last\"] = now\n        if now - self._t_last\
+      \ >= self.interval:\n            self._report(now)\n\n    def _report(self,\
+      \ now):\n        dt = now - self._t_last\n        rate = (self.frames - self._frames_last)\
+      \ / dt if dt > 0 else 0.0\n        self._t_last = now\n        self._frames_last\
+      \ = self.frames\n        elapsed = now - self.t0\n\n        lines = [f\"[Frame\
+      \ Counter] t={elapsed:6.1f}s | tramas: {self.frames} ({rate:.1f}/s)\"]\n   \
+      \     rows = []\n        for name, b in sorted(self.beacons.items(), key=lambda\
+      \ kv: -kv[1][\"rx\"]):\n            if self.ssid and name != self.ssid:\n  \
+      \              continue\n            period = b[\"bi\"] * TU\n            #\
+      \ esperados entre o primeiro e o ultimo beacon recebido desta rede\n       \
+      \     expected = round((b[\"t_last\"] - b[\"t_first\"]) / period) + 1\n    \
+      \        pdr = min(b[\"rx\"] / expected, 1.0) if expected > 0 else 0.0\n   \
+      \         lines.append(f\"    beacons '{name}': {b['rx']} / {expected:.0f} esperados\
+      \ -> PDR {100*pdr:.1f}%\")\n            rows.append((name, b[\"rx\"], expected,\
+      \ pdr))\n        rx_m = sum(s[\"rx\"] for s in self.mgmt.values())\n       \
+      \ lost_m = sum(s[\"lost\"] for s in self.mgmt.values())\n        pdr_seq = rx_m\
+      \ / (rx_m + lost_m) if rx_m + lost_m else float(\"nan\")\n        lines.append(f\"\
+      \    gestao (numeros de sequencia): {rx_m} recebidas, {lost_m} perdidas -> PDR\
+      \ {100*pdr_seq:.1f}%\")\n        if self.label:\n            lines.append(f\"\
+      \    [{self.label}]\")\n        print(\"\\n\".join(lines))\n\n        if self.csv_file:\n\
+      \            new = not os.path.exists(self.csv_file)\n            with open(self.csv_file,\
+      \ \"a\") as f:\n                if new:\n                    f.write(\"time_s,label,frames,frames_per_s,ssid,beacons_rx,beacons_expected,beacon_pdr,mgmt_rx,mgmt_lost,seq_pdr\\\
+      n\")\n                if not rows:\n                    rows = [(\"\", 0, 0,\
+      \ float(\"nan\"))]\n                for name, rx, exp, pdr in rows:\n      \
+      \              f.write(f\"{elapsed:.1f},\\\"{self.label}\\\",{self.frames},{rate:.2f},\\\
+      \"{name}\\\",{rx},{exp:.1f},{pdr:.4f},{rx_m},{lost_m},{pdr_seq:.4f}\\n\")\n\n\
+      \        d = pmt.make_dict()\n        d = pmt.dict_add(d, pmt.intern(\"frames\"\
+      ), pmt.from_long(self.frames))\n        d = pmt.dict_add(d, pmt.intern(\"frames_per_s\"\
+      ), pmt.from_double(rate))\n        d = pmt.dict_add(d, pmt.intern(\"seq_pdr\"\
+      ), pmt.from_double(float(pdr_seq)))\n        self.message_port_pub(pmt.intern(\"\
+      stats\"), d)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    csv_file: '"/home/alex/medicoes.csv"'
+    interval: '1.0'
+    label: '"thr=%.2f win=%d gain=%d" % (threshold, window_size, gain)'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    reset: reset
+    ssid: '"NOS-F9AE-5"'
+  states:
+    _io_cache: ('Frame Counter', 'blk', [('interval', '1.0'), ('ssid', "''"), ('label',
+      "''"), ('csv_file', "''"), ('reset', '0')], [('in', 'message', 1)], [('stats',
+      'message', 1)], '', ['csv_file', 'interval', 'label', 'reset', 'ssid'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1328, 736.0]
+    rotation: 0
+    state: enabled
+- name: fft_vxx_0
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: '64'
+    forward: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: window.rectangular(64)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [624, 608.0]
+    rotation: 180
+    state: enabled
+- name: foo_wireshark_connector_0
+  id: foo_wireshark_connector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tech: '127'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1120, 952.0]
+    rotation: 180
+    state: disabled
+- name: ieee802_11_decode_mac_0
+  id: ieee802_11_decode_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1016, 736.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_11_frame_equalizer_0
+  id: ieee802_11_frame_equalizer
+  parameters:
+    affinity: ''
+    algo: ieee802_11.Equalizer(chan_est)
+    alias: ''
+    bw: samp_rate
+    comment: ''
+    debug: 'False'
+    freq: freq
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [568, 752.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_11_parse_mac_0
+  id: ieee802_11_parse_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'True'
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1040, 824.0]
+    rotation: 180
+    state: enabled
+- name: ieee802_11_sync_long_0
+  id: ieee802_11_sync_long
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sync_length: sync_length
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1224, 488.0]
+    rotation: 0
+    state: enabled
+- name: ieee802_11_sync_short_0
+  id: ieee802_11_sync_short
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'False'
+    maxoutbuf: '0'
+    min_plateau: '2'
+    minoutbuf: '0'
+    threshold: threshold
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [984.0, 440]
+    rotation: 270
+    state: disabled
+- name: iio_pluto_source_0
+  id: iio_pluto_source
+  parameters:
+    affinity: ''
+    alias: ''
+    bandwidth: int(samp_rate)
+    bbdc: 'True'
+    buffer_size: '262144'
+    comment: ''
+    filter: ''
+    filter_source: '''Auto'''
+    fpass: '0'
+    frequency: int(freq)
+    fstop: '0'
+    gain1: '''manual'''
+    len_tag_key: packet_len
+    manual_gain1: gain
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    quadrature: 'True'
+    rfdc: 'True'
+    samplerate: int(samp_rate)
+    type: fc32
+    uri: ip:192.168.2.1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [96, 204.0]
+    rotation: 0
+    state: enabled
+- name: pdu_pdu_to_tagged_stream_0
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [688, 904.0]
+    rotation: 180
+    state: enabled
+- name: qtgui_const_sink_x_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"red"'
+    color2: '"red"'
+    color3: '"red"'
+    color4: '"red"'
+    color5: '"red"'
+    color6: '"red"'
+    color7: '"red"'
+    color8: '"red"'
+    color9: '"red"'
+    comment: ''
+    grid: 'False'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: '""'
+    nconnections: '1'
+    size: 48*10
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [456, 896.0]
+    rotation: 180
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '4000'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.00002'
+    tr_mode: qtgui.TRIG_MODE_NORM
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '0'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1488.0, 424]
+    rotation: 270
+    state: enabled
+
+connections:
+- [blocks_complex_to_mag_0, '0', blocks_divide_xx_0, '0']
+- [blocks_complex_to_mag_squared_0, '0', blocks_moving_average_xx_0, '0']
+- [blocks_conjugate_cc_0, '0', blocks_multiply_xx_0, '1']
+- [blocks_delay_0, '0', ieee802_11_sync_long_0, '1']
+- [blocks_delay_0_0, '0', blocks_conjugate_cc_0, '0']
+- [blocks_delay_0_0, '0', epy_block_0, '0']
+- [blocks_delay_0_0, '0', ieee802_11_sync_short_0, '0']
+- [blocks_divide_xx_0, '0', epy_block_0, '2']
+- [blocks_divide_xx_0, '0', ieee802_11_sync_short_0, '2']
+- [blocks_divide_xx_0, '0', qtgui_time_sink_x_0, '0']
+- [blocks_moving_average_xx_0, '0', blocks_divide_xx_0, '1']
+- [blocks_moving_average_xx_1, '0', blocks_complex_to_mag_0, '0']
+- [blocks_moving_average_xx_1, '0', epy_block_0, '1']
+- [blocks_moving_average_xx_1, '0', ieee802_11_sync_short_0, '1']
+- [blocks_multiply_xx_0, '0', blocks_moving_average_xx_1, '0']
+- [blocks_stream_to_vector_0, '0', fft_vxx_0, '0']
+- [epy_block_0, '0', blocks_delay_0, '0']
+- [epy_block_0, '0', ieee802_11_sync_long_0, '0']
+- [fft_vxx_0, '0', ieee802_11_frame_equalizer_0, '0']
+- [foo_wireshark_connector_0, '0', blocks_file_sink_0, '0']
+- [ieee802_11_decode_mac_0, out, epy_block_1, in]
+- [ieee802_11_decode_mac_0, out, foo_wireshark_connector_0, in]
+- [ieee802_11_decode_mac_0, out, ieee802_11_parse_mac_0, in]
+- [ieee802_11_frame_equalizer_0, '0', ieee802_11_decode_mac_0, '0']
+- [ieee802_11_frame_equalizer_0, symbols, pdu_pdu_to_tagged_stream_0, pdus]
+- [ieee802_11_sync_long_0, '0', blocks_stream_to_vector_0, '0']
+- [ieee802_11_sync_short_0, '0', blocks_delay_0, '0']
+- [ieee802_11_sync_short_0, '0', ieee802_11_sync_long_0, '0']
+- [iio_pluto_source_0, '0', blocks_complex_to_mag_squared_0, '0']
+- [iio_pluto_source_0, '0', blocks_delay_0_0, '0']
+- [iio_pluto_source_0, '0', blocks_multiply_xx_0, '0']
+- [pdu_pdu_to_tagged_stream_0, '0', qtgui_const_sink_x_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2
